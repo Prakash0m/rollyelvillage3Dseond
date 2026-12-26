@@ -4,11 +4,11 @@ import { ROOM_BOUNDS, type InspectableItemInfo, type SelectableMeshProps } from 
 
 const CEILING_ITEM: InspectableItemInfo = {
   id: 'tray-ceiling',
-  name: 'Recessed Tray False Ceiling & LED Cove',
-  category: 'Architecture',
-  dimensions: '3.00 m × 3.13 m recessed tray · 2.72 m soffit / 2.90 m tray height',
-  materials: ['Matte Cream Gypsum Plaster', 'Warm 2700K Cove LED Strip', '10 Recessed Downlights'],
-  description: 'Multi-level architectural tray ceiling with hidden warm perimeter cove lighting and recessed spotlights.',
+  name: 'سقف جبسي غائر وإضاءة مخفية',
+  category: 'العناصر المعمارية',
+  dimensions: 'تجويف ٣.٠٠ × ٣.١٣ م · ارتفاع ٢.٧٢ / ٢.٩٠ م',
+  materials: ['جبس كريمي مطفي', 'شريط إضاءة دافئة ٢٧٠٠ كلفن', '١٠ كشافات سقف غائرة'],
+  description: 'سقف مستعار متعدد المستويات مع إضاءة محيطية دافئة مخفية وكشافات سبوت لايت.',
   focusPosition: [0.05, 1.15, 1.7],
   focusTarget: [0.0, 2.65, -0.65],
 };

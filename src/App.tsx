@@ -1,6 +1,7 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import * as THREE from 'three';
+import { type ZoomCommand } from './components/CameraControls';
 import { LivingRoomScene } from './components/LivingRoomScene';
 import { ViewerUI } from './components/ViewerUI';
 import {
@@ -29,6 +30,7 @@ export function App() {
     cutawayCeiling: Boolean(initialPreset.cutawayCeiling),
   });
   const [transitionTrigger, setTransitionTrigger] = useState(0);
+  const [zoomCommand, setZoomCommand] = useState<ZoomCommand | null>(null);
 
   const [visibility, setVisibility] = useState<SceneVisibility>({
     furniture: true,
@@ -41,6 +43,10 @@ export function App() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isSceneReady, setIsSceneReady] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
+
+  const canFullscreen =
+    typeof document !== 'undefined' &&
+    Boolean(document.fullscreenEnabled && document.documentElement.requestFullscreen);
 
   useEffect(() => {
     const onFsChange = () => {
@@ -61,13 +67,13 @@ export function App() {
       cutawayCeiling: Boolean(found.cutawayCeiling),
     });
     setTransitionTrigger((n) => n + 1);
-    setStatusMessage(`Camera moved to ${found.label}`);
+    setStatusMessage(`تم الانتقال إلى ${found.label}`);
   }, []);
 
   const handleResetView = useCallback(() => {
     handleSelectPreset('reference');
     setSelectedItem(null);
-    setStatusMessage('Camera reset to Original Reference View');
+    setStatusMessage('تمت إعادة الكاميرا إلى المنظور المرجعي الأصلي');
   }, [handleSelectPreset]);
 
   const handleToggleFullscreen = useCallback(async () => {
@@ -76,13 +82,13 @@ export function App() {
     try {
       if (!document.fullscreenElement) {
         await el.requestFullscreen();
-        setStatusMessage('Entered fullscreen view');
+        setStatusMessage('تم تفعيل وضع ملء الشاشة');
       } else {
         await document.exitFullscreen();
-        setStatusMessage('Exited fullscreen view');
+        setStatusMessage('تم الخروج من وضع ملء الشاشة');
       }
     } catch {
-      setStatusMessage('Fullscreen unavailable in this browser');
+      setStatusMessage('وضع ملء الشاشة غير مدعوم في هذا المتصفح');
     }
   }, []);
 
@@ -94,13 +100,18 @@ export function App() {
       cutawayCeiling: false,
     });
     setTransitionTrigger((n) => n + 1);
-    setStatusMessage(`Focused camera on ${item.name}`);
+    setStatusMessage(`تم تركيز الكاميرا على ${item.name}`);
+  }, []);
+
+  const handleZoomStep = useCallback((dir: -1 | 1) => {
+    setZoomCommand((prev) => ({ dir, seq: (prev?.seq ?? 0) + 1 }));
+    setStatusMessage(dir < 0 ? 'تم تقريب الكاميرا' : 'تم تبعيد الكاميرا');
   }, []);
 
   const handleCaptureScreenshot = useCallback(() => {
     const canvas = canvasElRef.current;
     if (!canvas) {
-      setStatusMessage('Screenshot failed');
+      setStatusMessage('تعذر التقاط الصورة');
       return;
     }
     try {
@@ -109,15 +120,19 @@ export function App() {
       link.download = `luxury-living-room-${activePreset}.png`;
       link.href = dataUrl;
       link.click();
-      setStatusMessage('Screenshot saved as PNG');
+      setStatusMessage('تم حفظ لقطة المشهد بصيغة PNG');
     } catch {
-      setStatusMessage('Screenshot export failed');
+      setStatusMessage('تعذر تصدير الصورة');
     }
   }, [activePreset]);
 
   return (
-    <div ref={containerRef} className="viewer-shell">
-      <main id="living-room-viewport" className="canvas-viewport" aria-label="Interactive 3D Luxury Living Room">
+    <div ref={containerRef} dir="rtl" className="viewer-shell">
+      <main
+        id="living-room-viewport"
+        className="canvas-viewport"
+        aria-label="غرفة المعيشة الفاخرة التفاعلية ثلاثية الأبعاد"
+      >
         <Canvas
           shadows="soft"
           dpr={[1, 2]}
@@ -136,7 +151,6 @@ export function App() {
           }}
           onCreated={({ gl }) => {
             canvasElRef.current = gl.domElement;
-            // Allow first frame render settle
             requestAnimationFrame(() => setIsSceneReady(true));
           }}
         >
@@ -152,6 +166,7 @@ export function App() {
               cameraFov={cameraGoal.fov}
               transitionTrigger={transitionTrigger}
               cutawayCeiling={cameraGoal.cutawayCeiling}
+              zoomCommand={zoomCommand}
             />
           </Suspense>
         </Canvas>
@@ -162,26 +177,27 @@ export function App() {
         onSelectPreset={handleSelectPreset}
         onResetView={handleResetView}
         isFullscreen={isFullscreen}
+        canFullscreen={canFullscreen}
         onToggleFullscreen={handleToggleFullscreen}
         visibility={visibility}
         onToggleLighting={() =>
           setVisibility((v) => {
             const next = !v.lighting;
-            setStatusMessage(next ? 'Room lighting turned on' : 'Room lighting turned off');
+            setStatusMessage(next ? 'تم تشغيل إضاءة الغرفة' : 'تم إطفاء إضاءة الغرفة');
             return { ...v, lighting: next };
           })
         }
         onToggleFurniture={() =>
           setVisibility((v) => {
             const next = !v.furniture;
-            setStatusMessage(next ? 'Furniture shown' : 'Furniture hidden');
+            setStatusMessage(next ? 'تم إظهار الأثاث' : 'تم إخفاء الأثاث');
             return { ...v, furniture: next };
           })
         }
         onToggleDecor={() =>
           setVisibility((v) => {
             const next = !v.decor;
-            setStatusMessage(next ? 'Decor and plants shown' : 'Decor and plants hidden');
+            setStatusMessage(next ? 'تم إظهار الديكور والنباتات' : 'تم إخفاء الديكور والنباتات');
             return { ...v, decor: next };
           })
         }
@@ -189,7 +205,7 @@ export function App() {
         onToggleInspection={() =>
           setInspectionEnabled((e) => {
             const next = !e;
-            setStatusMessage(next ? 'Inspection mode enabled' : 'Inspection mode disabled');
+            setStatusMessage(next ? 'تم تفعيل وضع فحص القطع' : 'تم إيقاف وضع فحص القطع');
             return next;
           })
         }
@@ -197,6 +213,7 @@ export function App() {
         onCloseSelectedItem={() => setSelectedItem(null)}
         onFocusItem={handleFocusItem}
         onCaptureScreenshot={handleCaptureScreenshot}
+        onZoomStep={handleZoomStep}
         statusMessage={statusMessage}
         isSceneReady={isSceneReady}
       />

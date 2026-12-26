@@ -5,11 +5,11 @@ import { type InspectableItemInfo, type SelectableMeshProps } from '../types/sce
 
 const RUG_ITEM: InspectableItemInfo = {
   id: 'area-rug',
-  name: 'Textured Beige Wool & Viscose Area Rug',
-  category: 'Soft Furnishings',
-  dimensions: '2.60 m W × 2.42 m L · 1.5 cm plush pile',
-  materials: ['High-Pile Mottled Beige Wool', 'Whipstitched Edge Binding'],
-  description: 'Soft mottled oatmeal-beige textured area rug grounding the sofa and central coffee table.',
+  name: 'سجادة صوف بيج ذات ملمس ناعم',
+  category: 'المفروشات',
+  dimensions: '٢.٦٠ م عرض × ٢.٤٢ م طول · وبر ١.٥ سم',
+  materials: ['صوف بيج متموج ناعم الوبر', 'حواف محاكة متقنة'],
+  description: 'سجادة مستطيلة واسعة بدرجات البيج الدافئ تحدد منطقة الأريكة وطاولة القهوة.',
   focusPosition: [0.1, 1.55, 1.4],
   focusTarget: [-0.05, 0.02, -0.7],
 };

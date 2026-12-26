@@ -4,11 +4,11 @@ import { ROOM_BOUNDS, type InspectableItemInfo, type SelectableMeshProps } from 
 
 const TV_ITEM: InspectableItemInfo = {
   id: 'television',
-  name: '65" Ultra-Slim Wall-Mounted OLED TV',
-  category: 'Electronics',
-  dimensions: '1.44 m W × 0.83 m H × 2.4 cm D',
-  materials: ['Black Anodized Aluminum Bezel', 'Reflective Dark OLED Glass', 'Recessed Steel Mount'],
-  description: 'Large flat-screen wall-mounted television centered on the white marble feature panel.',
+  name: 'شاشة تلفاز OLED مسطحة ٦٥ بوصة',
+  category: 'الإلكترونيات',
+  dimensions: '١.٤٤ م عرض × ٠.٨٣ م ارتفاع × ٢.٤ سم سماكة',
+  materials: ['إطار ألمنيوم أسود نحيف', 'شاشة OLED داكنة عاكسة', 'حامل جداري مخفي'],
+  description: 'شاشة تلفاز كبيرة فائقة النحافة مثبتة بمنتصف لوحة الرخام.',
   focusPosition: [0.15, 1.32, -1.01],
   focusTarget: [2.06, 1.29, -1.01],
 };

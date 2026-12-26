@@ -4,11 +4,11 @@ import { ROOM_BOUNDS, type InspectableItemInfo, type SelectableMeshProps } from 
 
 const MARBLE_PANEL_ITEM: InspectableItemInfo = {
   id: 'marble-panel',
-  name: 'Calacatta White Marble Feature Panel',
-  category: 'TV Wall',
-  dimensions: '2.10 m W × 1.50 m H × 4.5 cm D',
-  materials: ['Honed White Marble Slab', 'Natural Grey Veining', 'Warm Recessed Bottom LED'],
-  description: 'Architectural floating marble wall panel framing the flat-screen television with warm perimeter LED backlighting.',
+  name: 'لوحة جدارية من رخام كلكتا الأبيض',
+  category: 'جدار التلفاز',
+  dimensions: '٢.١٠ م عرض × ١.٥٠ م ارتفاع × ٤.٥ سم سماكة',
+  materials: ['لوح رخام أبيض بعروق رمادية', 'إضاءة LED سفلية مخفية'],
+  description: 'لوحة رخامية بارزة خلف التلفاز تتميز بعروق طبيعية وإضاءة دافئة أسفل الحافة.',
   focusPosition: [-0.3, 1.32, -0.5],
   focusTarget: [2.1, 1.29, -1.01],
 };

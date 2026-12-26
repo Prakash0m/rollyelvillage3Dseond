@@ -4,11 +4,11 @@ import { ROOM_BOUNDS, type InspectableItemInfo, type SelectableMeshProps } from 
 
 const SLATS_ITEM: InspectableItemInfo = {
   id: 'wooden-slats',
-  name: 'Vertical Natural Oak Decorative Slats',
-  category: 'TV Wall',
-  dimensions: 'Floor-to-Soffit (2.72 m H) · 2.2 cm × 2.8 cm oak battens',
-  materials: ['Natural Warm Oak Timber', 'Matte Dark Acoustic Backing'],
-  description: 'Equally spaced vertical timber slats framing the back-right corner and shelving bay with warm wood veneer backing.',
+  name: 'شرائح خشب البلوط الطبيعية العمودية',
+  category: 'جدار التلفاز',
+  dimensions: 'من الأرض حتى السقف (٢.٧٢ م) · شرائح ٢.٢ × ٢.٨ سم',
+  materials: ['خشب بلوط طبيعي دافئ', 'خلفية صوتية داكنة'],
+  description: 'ألواح شرائح خشبية متساوية التباعد تؤطر الزاوية اليمنى وخلفية أرفف العرض.',
   focusPosition: [-0.2, 1.45, 0.35],
   focusTarget: [2.1, 1.5, 0.38],
 };

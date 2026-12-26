@@ -5,22 +5,22 @@ import { ROOM_BOUNDS, type InspectableItemInfo, type SelectableMeshProps } from 
 
 const FLOOR_ITEM: InspectableItemInfo = {
   id: 'floor-tiles',
-  name: 'Glossy Beige Marble Floor Tiles',
-  category: 'Architecture',
-  dimensions: '4.30 m × 7.45 m (86 × 85 cm porcelain slabs)',
-  materials: ['Polished Cream Marble Porcelain', 'Warm Sand Grout'],
-  description: 'Large-format glossy beige marble-look floor tiles with subtle natural veining and crisp grout joints.',
+  name: 'بلاط أرضي رخامي بيج لامع',
+  category: 'العناصر المعمارية',
+  dimensions: '٤.٣٠ م × ٧.٤٥ م (ألواح بورسلين ٨٦ × ٨٥ سم)',
+  materials: ['بورسلين رخام كريمي مصقول', 'فواصل جصية رملية دافئة'],
+  description: 'بلاط أرضي واسع بلمعة رخامية بيج ناعمة مع عروق طبيعية وانعكاسات واقعية.',
   focusPosition: [0.0, 1.45, 2.3],
   focusTarget: [0.0, 0.0, -0.5],
 };
 
 const WALLS_ITEM: InspectableItemInfo = {
   id: 'room-walls',
-  name: 'Architectural Wall Enclosure',
-  category: 'Architecture',
-  dimensions: '4.30 m W × 7.45 m D × 2.90 m H (18 cm wall depth)',
-  materials: ['Warm Cream Matte Plaster', 'Flush Skirting Trim'],
-  description: 'Complete four-wall living room shell in warm off-white matte plaster with window opening and entry passage.',
+  name: 'جدران الغرفة المعمارية',
+  category: 'العناصر المعمارية',
+  dimensions: '٤.٣٠ م عرض × ٧.٤٥ م عمق × ٢.٩٠ م ارتفاع (سماكة ١٨ سم)',
+  materials: ['طلاء جصي مطفي كريمي دافئ', 'نعلة جدارية مندمجة'],
+  description: 'هيكل معماري مغلق بأربعة جدران متكاملة مع فتحة نافذة كاملة ومدخل خلفي.',
   focusPosition: [0.1, 1.38, 3.8],
   focusTarget: [0.0, 1.25, -1.0],
 };

@@ -5,11 +5,11 @@ import { ROOM_BOUNDS, type InspectableItemInfo, type SelectableMeshProps } from 
 
 const PAINTINGS_ITEM: InspectableItemInfo = {
   id: 'wall-paintings',
-  name: 'Botanical Framed Triptych Artwork',
-  category: 'Wall Decor',
-  dimensions: '3 × (58 cm W × 90 cm H × 3.5 cm D) · 18 cm spacing',
-  materials: ['Brushed Gold / Light Oak Frame', 'Textured Cotton Watercolor Canvas'],
-  description: 'Three aligned portrait-format botanical leaf watercolor artworks in warm beige, ochre, and espresso tones.',
+  name: 'ثلاث لوحات نباتية بإطار ذهبي',
+  category: 'ديكور الجدران',
+  dimensions: '٣ × (٥٨ سم عرض × ٩٠ سم ارتفاع × ٣.٥ سم عمق)',
+  materials: ['إطار خشبي ذهبي فاتح', 'لوحة قماشية بألوان بيج وبني'],
+  description: 'ثلاث لوحات فنية متناسقة بأوراق نباتية بدرجات البيج والعسلي والبني الداكن.',
   focusPosition: [0.25, 1.5, -1.11],
   focusTarget: [-2.15, 1.6, -1.11],
 };

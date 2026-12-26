@@ -5,11 +5,11 @@ import { type InspectableItemInfo, type SelectableMeshProps } from '../types/sce
 
 const COFFEE_TABLE_ITEM: InspectableItemInfo = {
   id: 'coffee-table',
-  name: 'White Marble & Gold Coffee Table',
-  category: 'Tables',
-  dimensions: '1.08 m W × 0.90 m D × 0.42 m H',
-  materials: ['Polished White Carrara Marble', 'Brushed Gold Steel Frame', 'Clear Blown Glass & Fresh Roses'],
-  description: 'Low rectangular polished marble coffee table on slender gold rectangular framing with floral glass vase centerpiece.',
+  name: 'طاولة قهوة رخامية بإطار ذهبي',
+  category: 'الطاولات',
+  dimensions: '١.٠٨ م عرض × ٠.٩٠ م عمق × ٠.٤٢ م ارتفاع',
+  materials: ['رخام كرارا أبيض مصقول', 'إطار معدني ذهبي مصقول', 'مزهرية زجاجية وورود بيضاء'],
+  description: 'طاولة قهوة مستطيلة بسطح رخامي لامع وأرجل ذهبية مع صينية زينة وباقة ورود بيضاء وشمعة.',
   focusPosition: [0.08, 1.05, 0.72],
   focusTarget: [0.06, 0.45, -0.68],
 };

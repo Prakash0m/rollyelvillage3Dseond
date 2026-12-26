@@ -5,11 +5,11 @@ import { ROOM_BOUNDS, type InspectableItemInfo, type SelectableMeshProps } from 
 
 const CURTAINS_ITEM: InspectableItemInfo = {
   id: 'curtains',
-  name: 'Dual-Layer Sheer & Taupe Drapes',
-  category: 'Soft Furnishings',
-  dimensions: '3.44 m Total Span × 2.71 m Height',
-  materials: ['Translucent White Voile Sheer', 'Heavy Taupe Linen Drapery', 'Fabric Tiebacks'],
-  description: 'Ceiling-mounted full-height curtains featuring pleated translucent white sheers framed by tied-back taupe drapes.',
+  name: 'ستائر شيفون وتفتا بيج داكن',
+  category: 'المفروشات',
+  dimensions: 'عرض إجمالي ٣.٤٤ م × ارتفاع ٢.٧١ م',
+  materials: ['قماش فوال أبيض شفاف', 'ستائر كتان رمادي دافئ ثقيلة', 'أربطة قماشية'],
+  description: 'ستائر ممتدة من السقف حتى الأرض بطيات واقعية مع شيفون أبيض شفاف وستائر جانبية مربوطة.',
   focusPosition: [0.15, 1.38, 1.2],
   focusTarget: [0.22, 1.35, -2.65],
 };

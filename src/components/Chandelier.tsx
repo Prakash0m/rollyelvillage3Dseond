@@ -5,11 +5,11 @@ import { type InspectableItemInfo, type SelectableMeshProps } from '../types/sce
 
 const CHANDELIER_ITEM: InspectableItemInfo = {
   id: 'chandelier',
-  name: 'Modern Dual-Ring LED Chandelier',
-  category: 'Lighting',
-  dimensions: 'Ø 96 cm outer ring · Ø 58 cm inner ring · 72 cm drop',
-  materials: ['Brushed Champagne Gold Brass', 'Frosted Warm-White Acrylic Diffuser', 'Steel Suspension Wires'],
-  description: 'Suspended two-tier circular modern chandelier with gold metal frames, thin suspension cables, and glowing LED rings.',
+  name: 'ثريا عصرية بحلقتين مضيئتين',
+  category: 'الإضاءة',
+  dimensions: 'قطر ٩٦ سم للحلقة الكبرى · ٥٨ سم للصغرى · تدلي ٧٢ سم',
+  materials: ['نحاس ذهبي مصقول', 'ناشر إضاءة أكريليك أبيض دافئ', 'أسلاك تعليق رفيعة'],
+  description: 'ثريا دائرية معلقة من مستويين بإطار ذهبي وأسلاك رفيعة وحلقات LED متوهجة.',
   focusPosition: [0.05, 1.85, 1.05],
   focusTarget: [0.0, 2.38, -0.65],
 };

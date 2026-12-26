@@ -4,11 +4,11 @@ import { ROOM_BOUNDS, type InspectableItemInfo, type SelectableMeshProps } from 
 
 const CABINET_ITEM: InspectableItemInfo = {
   id: 'floating-cabinet',
-  name: 'Floating Minimalist TV Credenza',
-  category: 'TV Wall',
-  dimensions: '2.78 m L × 0.42 m D × 0.30 m H (14 cm floor clearance)',
-  materials: ['Satin Off-White Lacquer', '4 Handle-Free Push Doors', 'Warm Recessed Under-Cabinet LED'],
-  description: 'Long wall-hung handleless off-white TV console with four crisp door reveals and continuous warm LED underglow.',
+  name: 'خزانة تلفاز معلقة بتصميم انسيابي',
+  category: 'جدار التلفاز',
+  dimensions: '٢.٧٨ م طول × ٠.٤٢ م عمق × ٠.٣٠ م ارتفاع (١٤ سم عن الأرض)',
+  materials: ['طلاء لاكيه أبيض عاجي لامع', '٤ أبواب بدون مقابض', 'إضاءة LED سفلية دافئة'],
+  description: 'خزانة عائمة طويلة بأربعة أبواب بدون مقابض وإضاءة مخفية تضيء البلاط أسفلها.',
   focusPosition: [0.1, 0.95, 0.6],
   focusTarget: [1.9, 0.32, -0.65],
 };

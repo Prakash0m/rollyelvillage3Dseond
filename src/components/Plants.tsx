@@ -5,11 +5,11 @@ import { type InspectableItemInfo, type SelectableMeshProps } from '../types/sce
 
 const PALM_ITEM: InspectableItemInfo = {
   id: 'corner-palm',
-  name: 'Tall Indoor Areca Palm & Planter',
-  category: 'Plants & Greenery',
-  dimensions: 'Ø 32 cm pot · 1.48 m overall height',
-  materials: ['Matte White Ceramic Planter', 'Natural Potting Soil', 'Layered Tropical Palm Fronds'],
-  description: 'Full-height indoor palm plant positioned in the bright corner between the sofa and TV feature wall.',
+  name: 'نبتة نخيل داخلية طويلة بأصيص أبيض',
+  category: 'النباتات والزينة',
+  dimensions: 'أصيص بقطر ٣٢ سم · ارتفاع إجمالي ١.٤٨ م',
+  materials: ['أصيص سيراميك أبيض مطفي', 'تربة طبيعية', 'سعف نخيل استوائي مورق'],
+  description: 'نبتة نخيل زينة طويلة موضوعة في الزاوية المشرقة بين الأريكة وجدار التلفاز.',
   focusPosition: [0.35, 1.15, -1.2],
   focusTarget: [1.56, 0.9, -2.35],
 };

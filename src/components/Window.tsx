@@ -5,11 +5,11 @@ import { ROOM_BOUNDS, type InspectableItemInfo, type SelectableMeshProps } from 
 
 const WINDOW_ITEM: InspectableItemInfo = {
   id: 'window',
-  name: 'Full-Height Daylight Window',
-  category: 'Architecture',
-  dimensions: '2.35 m W × 2.58 m H · Double-Glazed Aluminum Frame',
-  materials: ['Matte White Aluminum Frame', 'Clear Architectural Glass'],
-  description: 'Tall two-panel central window behind the sofa admitting soft natural daylight into the living area.',
+  name: 'نافذة زجاجية كاملة الارتفاع',
+  category: 'العناصر المعمارية',
+  dimensions: '٢.٣٥ م عرض × ٢.٥٨ م ارتفاع · إطار ألمنيوم مزدوج',
+  materials: ['إطار ألمنيوم أبيض مطفي', 'زجاج معماري شفاف'],
+  description: 'نافذة مركزية واسعة خلف الأريكة تسمح بدخول الإضاءة الطبيعية الناعمة.',
   focusPosition: [0.15, 1.45, 0.85],
   focusTarget: [0.22, 1.4, -2.8],
 };

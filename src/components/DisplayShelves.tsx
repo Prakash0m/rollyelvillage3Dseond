@@ -6,11 +6,11 @@ import { SmallGoldFloralVase, SmallTabletopPlant, TrailingVinePlant } from './Pl
 
 const SHELVES_ITEM: InspectableItemInfo = {
   id: 'display-shelves',
-  name: 'Illuminated Display Shelves & Decor',
-  category: 'TV Wall',
-  dimensions: '3 × (66 cm W × 26 cm D × 2.6 cm H)',
-  materials: ['Off-White Matte Lacquer', 'Warm Recessed LED Strips', 'Brushed Gold Sculpture & Framed Art'],
-  description: 'Three vertical illuminated display shelves featuring a cascading trailing vine, sculptural gold vase, framed print, and cabinet accents.',
+  name: 'أرفف عرض مضيئة وإكسسوارات',
+  category: 'جدار التلفاز',
+  dimensions: '٣ أرفف × (٦٦ سم عرض × ٢٦ سم عمق × ٢.٦ سم سماكة)',
+  materials: ['طلاء مطفي أبيض عاجي', 'شرائط LED مدمجة', 'تحفة ذهبية وإطار ونباتات'],
+  description: 'ثلاثة أرفف مضيئة تحتوي على نبات متدلٍ وفازة ذهبية مجوفة وإطار صورة ومزهرية زهور.',
   focusPosition: [0.05, 1.38, 0.48],
   focusTarget: [1.96, 1.32, 0.36],
 };

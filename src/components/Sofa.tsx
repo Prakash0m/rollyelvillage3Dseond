@@ -6,11 +6,11 @@ import { SofaCushions } from './SofaCushions';
 
 const SOFA_ITEM: InspectableItemInfo = {
   id: 'l-shaped-sofa',
-  name: 'L-Shaped Beige Sectional Sofa',
-  category: 'Seating',
-  dimensions: '2.98 m W × 3.20 m L × 0.88 m H',
-  materials: ['Woven Oatmeal Beige Linen', 'Beige & Dark Espresso Accent Pillows', 'Dark Timber Feet'],
-  description: 'Deep modular L-shaped sectional sofa with thick upholstered armrests, crowned seat cushions, piping seams, and six throw pillows.',
+  name: 'أريكة زاوية فاخرة بشكل حرف L',
+  category: 'الجلوس',
+  dimensions: '٢.٩٨ م عرض × ٣.٢٠ م طول × ٠.٨٨ م ارتفاع',
+  materials: ['قماش كتان بيج منسوج', 'وسائد زينة كريمي وبني داكن', 'أرجل خشبية داكنة'],
+  description: 'أريكة زاوية مريحة بمساند ذراعين عريضة ووسائد مقعد وظهر منفوشة و٦ وسائد ديكورية.',
   focusPosition: [1.35, 1.22, 1.25],
   focusTarget: [-1.15, 0.62, -1.35],
 };

@@ -3,7 +3,7 @@ import {
   type InspectableItemInfo,
   type SceneVisibility,
 } from '../types/scene';
-import { CameraControls } from './CameraControls';
+import { CameraControls, type ZoomCommand } from './CameraControls';
 import { Ceiling } from './Ceiling';
 import { Chandelier } from './Chandelier';
 import { CoffeeTable } from './CoffeeTable';
@@ -27,6 +27,7 @@ interface LivingRoomSceneProps {
   cameraFov: number;
   transitionTrigger: number;
   cutawayCeiling: boolean;
+  zoomCommand: ZoomCommand | null;
 }
 
 export function LivingRoomScene({
@@ -39,6 +40,7 @@ export function LivingRoomScene({
   cameraFov,
   transitionTrigger,
   cutawayCeiling,
+  zoomCommand,
 }: LivingRoomSceneProps) {
   const downPosRef = useRef<{ x: number; y: number } | null>(null);
   const wasDragRef = useRef(false);
@@ -63,7 +65,9 @@ export function LivingRoomScene({
           e.clientX - downPosRef.current.x,
           e.clientY - downPosRef.current.y
         );
-        wasDragRef.current = dist > 6;
+        // Allow slightly higher tap jitter on touchscreens
+        const threshold = e.pointerType === 'touch' ? 12 : 6;
+        wasDragRef.current = dist > threshold;
       }}
       onPointerMissed={() => {
         if (!wasDragRef.current) onSelectItem(null);
@@ -77,6 +81,7 @@ export function LivingRoomScene({
         desiredFov={cameraFov}
         transitionTrigger={transitionTrigger}
         cutawayCeiling={cutawayCeiling}
+        zoomCommand={zoomCommand}
       />
 
       <RoomStructure

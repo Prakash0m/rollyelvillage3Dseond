@@ -1,9 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { OrbitControls } from '@react-three/drei';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { ROOM_BOUNDS } from '../types/scene';
+
+export interface ZoomCommand {
+  dir: -1 | 1; // -1 = zoom in, +1 = zoom out
+  seq: number;
+}
 
 interface CameraControlsProps {
   desiredPosition: [number, number, number];
@@ -11,6 +16,16 @@ interface CameraControlsProps {
   desiredFov: number;
   transitionTrigger: number;
   cutawayCeiling: boolean;
+  zoomCommand: ZoomCommand | null;
+}
+
+function getResponsiveFov(baseFov: number, width: number, height: number): number {
+  const aspect = width / Math.max(1, height);
+  if (aspect >= 1.15) return baseFov;
+  // Expand vertical FOV cleanly on portrait phones so full room width stays visible
+  const baseRad = THREE.MathUtils.degToRad(baseFov);
+  const adaptedRad = 2 * Math.atan(Math.tan(baseRad / 2) * (1.15 / Math.max(aspect, 0.45)));
+  return THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(adaptedRad), baseFov, 74);
 }
 
 export function CameraControls({
@@ -19,23 +34,53 @@ export function CameraControls({
   desiredFov,
   transitionTrigger,
   cutawayCeiling,
+  zoomCommand,
 }: CameraControlsProps) {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const initializedRef = useRef(false);
+  const size = useThree((s) => s.size);
+
+  const responsiveFov = getResponsiveFov(desiredFov, size.width, size.height);
 
   const animatingRef = useRef(false);
   const goalPosRef = useRef(new THREE.Vector3(...desiredPosition));
   const goalTargetRef = useRef(new THREE.Vector3(...desiredTarget));
-  const goalFovRef = useRef(desiredFov);
+  const goalFovRef = useRef(responsiveFov);
+  const lastZoomSeqRef = useRef(0);
+
+  useEffect(() => {
+    goalFovRef.current = responsiveFov;
+  }, [responsiveFov]);
 
   useEffect(() => {
     goalPosRef.current.set(...desiredPosition);
     goalTargetRef.current.set(...desiredTarget);
-    goalFovRef.current = desiredFov;
     if (initializedRef.current) {
       animatingRef.current = true;
     }
-  }, [desiredFov, desiredPosition, desiredTarget, transitionTrigger]);
+  }, [desiredPosition, desiredTarget, transitionTrigger]);
+
+  // Smooth one-shot zoom step for mobile + / - buttons
+  useEffect(() => {
+    if (!zoomCommand || zoomCommand.seq === lastZoomSeqRef.current) return;
+    lastZoomSeqRef.current = zoomCommand.seq;
+    const controls = controlsRef.current;
+    if (!controls) return;
+
+    const currentPos = animatingRef.current ? goalPosRef.current.clone() : controls.object.position.clone();
+    const currentTgt = animatingRef.current ? goalTargetRef.current.clone() : controls.target.clone();
+    const offset = currentPos.clone().sub(currentTgt);
+    const dist = offset.length();
+    const scale = zoomCommand.dir < 0 ? 0.8 : 1.25;
+    const minDist = 0.65;
+    const maxDist = cutawayCeiling ? 11.0 : 7.4;
+    const nextDist = THREE.MathUtils.clamp(dist * scale, minDist, maxDist);
+
+    offset.normalize().multiplyScalar(nextDist);
+    goalPosRef.current.copy(currentTgt).add(offset);
+    goalTargetRef.current.copy(currentTgt);
+    animatingRef.current = true;
+  }, [cutawayCeiling, zoomCommand]);
 
   useFrame((state, delta) => {
     const controls = controlsRef.current;
@@ -45,7 +90,7 @@ export function CameraControls({
     if (!initializedRef.current) {
       cam.position.set(...desiredPosition);
       if (cam instanceof THREE.PerspectiveCamera) {
-        cam.fov = desiredFov;
+        cam.fov = responsiveFov;
         cam.updateProjectionMatrix();
       }
       controls.target.set(...desiredTarget);
@@ -83,6 +128,10 @@ export function CameraControls({
         }
         animatingRef.current = false;
       }
+    } else if (cam instanceof THREE.PerspectiveCamera && Math.abs(cam.fov - goalFovRef.current) > 0.1) {
+      // Smoothly adapt FOV on phone rotation / window resize
+      cam.fov = THREE.MathUtils.damp(cam.fov, goalFovRef.current, 6, dt);
+      cam.updateProjectionMatrix();
     }
 
     // Prevent user from accidentally moving camera through walls or below floor
@@ -136,9 +185,9 @@ export function CameraControls({
       enableRotate
       enableZoom
       enablePan
-      rotateSpeed={0.68}
-      zoomSpeed={0.85}
-      panSpeed={0.75}
+      rotateSpeed={0.76}
+      zoomSpeed={0.95}
+      panSpeed={0.85}
       minDistance={0.65}
       maxDistance={cutawayCeiling ? 11.0 : 7.4}
       maxPolarAngle={cutawayCeiling ? Math.PI * 0.45 : Math.PI * 0.88}
